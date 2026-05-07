@@ -1,0 +1,19 @@
+{
+  "phases": [
+    {
+      "name": "phase_1_baseline",
+      "effective_from": "2026-01-01",
+      "min_percent": 20
+    },
+    {
+      "name": "phase_2_hardening",
+      "effective_from": "2026-03-15",
+      "min_percent": 35
+    },
+    {
+      "name": "phase_3_quality_target",
+      "effective_from": "2026-06-01",
+      "min_percent": 50
+    }
+  ]
+}

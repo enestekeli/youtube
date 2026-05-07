@@ -1,0 +1,79 @@
+# docker-compose.yml  — Development / default configuration
+# For production use: docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d
+# For GPU use:        docker compose --profile gpu up -d
+# For CPU-only use:   docker compose --profile cpu up -d
+
+services:
+  yt-automation:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: yt-automation:latest
+    container_name: yt-automation
+
+    # ── Persistent Storage (mounted as volumes, NOT baked into image) ──────
+    #
+    # ⚠️  FILE BIND-MOUNT REQUIREMENT:
+    # Single-file mounts (*.db, *.json) MUST exist as regular FILES on the host
+    # before `docker compose up`.  If missing, Docker creates them as DIRECTORIES
+    # which silently breaks SQLite and JSON parsing with cryptic errors.
+    #
+    # Before first run:  make init-files
+    #   OR              python scripts/preflight_check.py --fix
+    volumes:
+      - ./config:/app/config               # Config files + cookie files
+      - ./data:/app/data                   # Raw downloads & temp files
+      - ./outputs:/app/outputs             # Final rendered videos
+      - ./logs:/app/logs                   # Log files
+      - ./assets/music:/app/assets/music   # Cached background music
+      - ./client_secret.json:/app/client_secret.json:ro  # YouTube OAuth creds (read-only)
+      - ./youtube_upload_token.json:/app/youtube_upload_token.json       # YouTube upload OAuth token
+      - ./youtube_analytics_token.json:/app/youtube_analytics_token.json # YouTube analytics OAuth token
+      - ./automation_registry.db:/app/automation_registry.db             # Main SQLite registry
+      - ./analytics.db:/app/analytics.db                                 # Analytics SQLite DB
+      - ./.env:/app/.env:ro                              # Env vars (read-only)
+
+    # ── Environment ────────────────────────────────────────────────────────
+    environment:
+      - TZ=Europe/Istanbul
+      - TQDM_DISABLE=1
+
+    # ── Policy ─────────────────────────────────────────────────────────────
+    restart: unless-stopped
+
+    # ── Healthcheck ────────────────────────────────────────────────────────
+    healthcheck:
+      test: ["CMD", "python", "-c", "from config.settings import Settings; Settings()"]
+      interval: 60s
+      timeout: 30s
+      start_period: 120s
+      retries: 3
+
+    # ── Logging ────────────────────────────────────────────────────────────
+    logging:
+      driver: json-file
+      options:
+        max-size: "50m"
+        max-file: "5"
+
+  # ── GPU variant (use: docker compose --profile gpu up) ─────────────────
+  yt-automation-gpu:
+    extends:
+      service: yt-automation
+    container_name: yt-automation-gpu
+    profiles:
+      - gpu
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu, video, compute, utility]
+    environment:
+      - TZ=Europe/Istanbul
+      - TQDM_DISABLE=1
+      - USE_GPU=true
+
+# ── Named Volumes ───────────────────────────────────────────────────────────
+# No named volumes required; runtime state is file-mounted for portability/backups.

@@ -1,0 +1,102 @@
+name: Profiling Benchmark
+
+on:
+  schedule:
+    - cron: "0 3 * * 1"
+  workflow_dispatch:
+
+env:
+  PYTHON_VERSION: "3.11"
+  PROFILE_VIDEO_PATH: "artifacts/benchmark_input.mp4"
+  PROFILE_SECONDS: "10"
+  PROFILE_WORKERS: "2,4,6,8"
+  PROFILING_HISTORY_FILE: "artifacts/profiling_history.json"
+  PROFILING_SUMMARY_FILE: "artifacts/profiling_summary.json"
+
+jobs:
+  benchmark-hotspots:
+    name: Smart-Crop and OCR Hotspot Benchmark
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: "pip"
+
+      - name: Install system dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg tesseract-ocr tesseract-ocr-eng
+
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Restore profiling history cache
+        uses: actions/cache@v4
+        with:
+          path: ${{ env.PROFILING_HISTORY_FILE }}
+          key: profiling-history-${{ github.ref_name }}-${{ github.run_id }}
+          restore-keys: |
+            profiling-history-${{ github.ref_name }}-
+            profiling-history-main-
+
+      - name: Prepare synthetic benchmark video
+        run: |
+          mkdir -p artifacts
+          ffmpeg -hide_banner -loglevel error -y \
+            -f lavfi -i "testsrc=size=1920x1080:rate=24" \
+            -f lavfi -i "sine=frequency=1000:sample_rate=48000" \
+            -t 15 \
+            -pix_fmt yuv420p \
+            -c:v libx264 -preset veryfast \
+            -c:a aac \
+            "${PROFILE_VIDEO_PATH}"
+
+      - name: Run hotspot profiling benchmark
+        env:
+          PYTHONPATH: ${{ github.workspace }}
+        run: |
+          python tools/profile_hotspots.py \
+            --video "${PROFILE_VIDEO_PATH}" \
+            --seconds "${PROFILE_SECONDS}" \
+            --worker-candidates "${PROFILE_WORKERS}" \
+            --output-dir artifacts/profiling
+
+      - name: Validate profiling outputs
+        run: |
+          latest_dir="$(ls -1dt artifacts/profiling/*/ | head -n1)"
+          test -n "${latest_dir}"
+          test -f "${latest_dir}/hotspot_profile_report.json"
+          test -f "${latest_dir}/smart_crop.prof"
+          test -f "${latest_dir}/smart_crop_top.txt"
+          echo "LATEST_PROFILE_DIR=${latest_dir%/}" >> "$GITHUB_ENV"
+
+      - name: Enforce profiling regression gate
+        run: |
+          python tools/profiling_gate.py \
+            --report-file "${LATEST_PROFILE_DIR}/hotspot_profile_report.json" \
+            --history-file "${PROFILING_HISTORY_FILE}" \
+            --summary-file "${PROFILING_SUMMARY_FILE}" \
+            --max-regression-percent 20 \
+            --absolute-tolerance-sec 0.75 \
+            --window-size 5 \
+            --min-samples 3 \
+            --branch "${{ github.ref_name }}" \
+            --commit "${{ github.sha }}" \
+            --run-id "${{ github.run_id }}"
+
+      - name: Upload profiling artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: profiling-benchmark-${{ github.run_id }}
+          path: |
+            artifacts/profiling/
+            ${{ env.PROFILING_HISTORY_FILE }}
+            ${{ env.PROFILING_SUMMARY_FILE }}

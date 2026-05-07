@@ -1,0 +1,70 @@
+# Core Dependencies
+python-dotenv>=1.0.0
+pydantic>=2.0.0
+pydantic-settings>=2.0.0
+
+# HTTP & Async
+requests>=2.31.0
+httpx>=0.25.0
+aiohttp>=3.9.0
+aiofiles>=23.0.0
+
+# CLI
+typer>=0.9.0
+rich>=13.0.0  # Pretty terminal output for upload status
+
+# Logging
+loguru>=0.7.0
+
+# Scheduling
+APScheduler>=3.10.0
+
+# OpenAI (TTS + Content)
+openai>=1.0.0
+edge-tts>=7.2.7
+
+# Transcription (Word-level timing for subtitles)
+deepgram-sdk>=3.0.0
+
+# Natural Language Processing (Optional - has regex fallback)
+nltk>=3.8.1
+
+# Retry Logic
+tenacity>=8.2.0
+
+# Progress Tracking
+tqdm>=4.66.0
+
+# Image Processing (Thumbnails)
+Pillow>=10.0.0
+
+# Computer Vision (Face Detection & Video Processing)
+opencv-python>=4.8.0
+mediapipe>=0.10.0  # Face mesh tracking and detection
+
+# Video Downloading
+yt-dlp>=2023.7.6
+
+# Testing
+pytest>=7.4.0
+pytest-asyncio>=0.21.0
+pytest-mock>=3.12.0
+
+# Visualization (Optional - for documentation generation)
+matplotlib>=3.7.0  # Used by visualization/plot_tracking.py
+
+# YouTube API
+google-api-python-client>=2.100.0
+google-auth-oauthlib>=1.0.0
+google-auth-httplib2>=0.1.0
+
+# Social Media Upload APIs
+facebook-sdk>=3.1.0  # Facebook/Instagram Graph API
+
+# Browser Automation (RPA uploaders)
+playwright>=1.49.0
+
+# Trend Analysis
+pytrends>=4.9.0
+beautifulsoup4>=4.12.0
+lxml>=4.9.0

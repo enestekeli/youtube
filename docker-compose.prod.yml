@@ -1,0 +1,95 @@
+# docker-compose.prod.yml  — Production overrides
+#
+# Usage (CPU):  docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d
+# Usage (GPU):  docker compose -f docker-compose.yml -f docker-compose.prod.yml --profile gpu up -d
+#
+# This file ONLY contains overrides. Always combine with docker-compose.yml.
+
+services:
+  yt-automation:
+    # ── Use pre-built image tag instead of building locally ────────────────
+    # Set IMAGE_TAG env var during deployment, e.g.:
+    #   IMAGE_TAG=v2026.02.22-1200 docker compose ... up -d
+    image: yt-automation:${IMAGE_TAG:-latest}
+    command: ["python", "main.py", "schedule"]
+    init: true
+    stop_grace_period: 60s
+    shm_size: "1gb"
+
+    # ── Resource Limits ────────────────────────────────────────────────────
+    deploy:
+      resources:
+        limits:
+          memory: 6G       # Hard memory cap (OCR + ffmpeg can be RAM hungry)
+          cpus: "4.0"      # Max 4 CPU cores
+        reservations:
+          memory: 1G
+          cpus: "1.0"
+
+    # ── Production Logging (larger rotation, no stdout noise) ─────────────
+    logging:
+      driver: json-file
+      options:
+        max-size: "100m"
+        max-file: "10"
+        compress: "true"
+
+    # ── Tighter healthcheck in production ─────────────────────────────────
+    healthcheck:
+      test: ["CMD", "python", "-c", "from config.settings import Settings; Settings()"]
+      interval: 120s
+      timeout: 30s
+      start_period: 180s
+      retries: 5
+
+    # ── Production environment overrides ──────────────────────────────────
+    environment:
+      - TZ=Europe/Istanbul
+      - TQDM_DISABLE=1
+      - MALLOC_ARENA_MAX=2
+      - OMP_NUM_THREADS=1
+      - OPENBLAS_NUM_THREADS=1
+      - MKL_NUM_THREADS=1
+      - NUMEXPR_NUM_THREADS=1
+      - OCR_PRESET=production
+      - OCR_MODE=full
+      - OCR_SOFT_FAIL=false
+
+  # ── GPU production variant ─────────────────────────────────────────────
+  yt-automation-gpu:
+    image: yt-automation:${IMAGE_TAG:-latest}
+    command: ["python", "main.py", "schedule"]
+    init: true
+    stop_grace_period: 60s
+    shm_size: "1gb"
+    deploy:
+      resources:
+        limits:
+          memory: 8G
+          cpus: "6.0"
+        reservations:
+          memory: 2G
+          cpus: "2.0"
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu, video, compute, utility]
+    logging:
+      driver: json-file
+      options:
+        max-size: "100m"
+        max-file: "10"
+        compress: "true"
+    environment:
+      - TZ=Europe/Istanbul
+      - TQDM_DISABLE=1
+      - MALLOC_ARENA_MAX=2
+      - OMP_NUM_THREADS=1
+      - OPENBLAS_NUM_THREADS=1
+      - MKL_NUM_THREADS=1
+      - NUMEXPR_NUM_THREADS=1
+      - USE_GPU=true
+      - GPU_ENCODER=h264_nvenc
+      - OCR_PRESET=production
+      - OCR_MODE=full
+      - OCR_SOFT_FAIL=false

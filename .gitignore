@@ -1,0 +1,93 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual Environment
+venv/
+env/
+ENV/
+.venv/
+
+# Environment Variables
+.env
+.env.local
+.env.*.local
+
+# IDE
+.vscode/
+.idea/
+.claude/
+*.swp
+*.swo
+*~
+
+# Databases (CRITICAL: Contains sensitive video IDs and content hashes)
+*.db
+*.sqlite
+*.sqlite3
+automation_registry.db
+analytics.db
+*.db-shm
+*.db-wal
+
+# Project Specific
+data/
+output/
+outputs/
+logs/
+*.log
+client_secret.json
+token.json
+youtube_upload_token.json
+youtube_analytics_token.json
+backups/
+cookies.txt
+tiktok_profile/
+config/tiktok_profile/
+config/*cookies*.json
+reports/
+metrics/
+costs/
+dashboards/
+
+# Media Files (generated content)
+*.mp4
+*.mp3
+*.wav
+*.jpg
+*.jpeg
+*.png
+*.ass
+*.webm
+*.mkv
+
+# OCR Debug Files
+ocr_frames/
+ocr_debug/
+temp_frames/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# n8n workflow (keep as reference)
+# ytotomasyon.json
+

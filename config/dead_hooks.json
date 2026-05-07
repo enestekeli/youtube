@@ -1,0 +1,16 @@
+[
+  {
+    "name": "curiosity_gap",
+    "removed": "2026-05-03",
+    "reason": "Feedback loop 0.048 - en dusuk performans. 'And almost no one noticed' pattern'i izleyiciyi cezbetmiyor, cok jenerik.",
+    "replaced_by": "hidden_detail",
+    "do_not_reuse": true
+  },
+  {
+    "name": "false_assumption",
+    "removed": "2026-05-03",
+    "reason": "Feedback loop 0.039 - en dusuk performans. 'Everyone thinks X but they're wrong' karsit gelip skip tetikliyor.",
+    "replaced_by": "banned_scene",
+    "do_not_reuse": true
+  }
+]

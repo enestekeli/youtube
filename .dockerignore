@@ -1,0 +1,106 @@
+# ─── Python Cache ────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.pyd
+
+# ─── Virtual Environments ────────────────────────────────────────────────────
+.venv/
+venv/
+env/
+ENV/
+
+# ─── Environment & Secrets ───────────────────────────────────────────────────
+.env
+.env.local
+.env.*.local
+client_secret.json
+token.json
+youtube_upload_token.json
+youtube_analytics_token.json
+config/facebook_cookies.json
+config/instagram_cookies.json
+config/tiktok_cookies.json
+
+# ─── Databases (runtime state, not baked into image) ─────────────────────────
+*.db
+*.db-shm
+*.db-wal
+*.db-journal
+*.sqlite
+*.sqlite3
+automation_registry.db
+analytics.db
+
+# ─── Runtime Directories (mounted as volumes) ────────────────────────────────
+data/
+outputs/
+output/
+logs/
+*.log
+
+# ─── Large / Generated Assets ────────────────────────────────────────────────
+assets/music/
+config/tiktok_profile/
+
+# ─── Media Files ─────────────────────────────────────────────────────────────
+*.mp4
+*.mp3
+*.wav
+*.jpg
+*.jpeg
+*.png
+*.ass
+*.webm
+*.mkv
+*.gif
+
+# ─── OCR / Debug Frames ──────────────────────────────────────────────────────
+ocr_frames/
+ocr_debug/
+temp_frames/
+data/ocr_debug/
+data/smart_crop_frames/
+
+# ─── CI / Artifacts ──────────────────────────────────────────────────────────
+artifacts/
+.coverage
+coverage.json
+coverage.xml
+htmlcov/
+.pytest_cache/
+
+# ─── Cost & Metrics Tracking (runtime data) ──────────────────────────────────
+costs/
+metrics/
+dashboards/
+backups/
+
+# ─── IDE & OS ────────────────────────────────────────────────────────────────
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+
+# ─── Git ─────────────────────────────────────────────────────────────────────
+.git/
+.gitignore
+
+# ─── Docs (not needed in image) ──────────────────────────────────────────────
+docs/
+*.md
+!README.md
+
+# ─── Tests (not needed in production image) ──────────────────────────────────
+tests/
+test_*.py
+benchmark_*.py
+
+# ─── Other ───────────────────────────────────────────────────────────────────
+experiments.json
+IMPLEMENTATION_GUIDE.md
+.claude/

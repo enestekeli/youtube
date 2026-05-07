@@ -1,0 +1,87 @@
+{
+    "genre_tracks": {
+        "action": [
+            "STNSkjaxqJM",
+            "T7WH7uBk0Ck",
+            "vgfx3TQeEGc"
+        ],
+        "adventure": [
+            "STNSkjaxqJM",
+            "RB5UtRZBihc",
+            "T7WH7uBk0Ck"
+        ],
+        "war": [
+            "STNSkjaxqJM",
+            "vgfx3TQeEGc"
+        ],
+        "science fiction": [
+            "RB5UtRZBihc",
+            "STNSkjaxqJM"
+        ],
+        "sci-fi": [
+            "RB5UtRZBihc",
+            "STNSkjaxqJM"
+        ],
+        "drama": [
+            "UtBKz9FNycM",
+            "cIcgpKvh-r4",
+            "uInJ7BjgVi4"
+        ],
+        "history": [
+            "cIcgpKvh-r4",
+            "UtBKz9FNycM"
+        ],
+        "documentary": [
+            "cIcgpKvh-r4",
+            "UtBKz9FNycM"
+        ],
+        "horror": [
+            "BntrNnlKydE",
+            "vgfx3TQeEGc",
+            "uInJ7BjgVi4"
+        ],
+        "thriller": [
+            "BntrNnlKydE",
+            "vgfx3TQeEGc",
+            "STNSkjaxqJM"
+        ],
+        "crime": [
+            "BntrNnlKydE",
+            "vgfx3TQeEGc"
+        ],
+        "mystery": [
+            "BntrNnlKydE",
+            "vgfx3TQeEGc",
+            "cIcgpKvh-r4"
+        ],
+        "suspense": [
+            "BntrNnlKydE",
+            "vgfx3TQeEGc",
+            "uInJ7BjgVi4"
+        ],
+        "comedy": [
+            "IDHS4nLaMeY",
+            "6QZVNjpkyLY"
+        ],
+        "animation": [
+            "IDHS4nLaMeY",
+            "6QZVNjpkyLY"
+        ],
+        "romance": [
+            "UtBKz9FNycM",
+            "6QZVNjpkyLY",
+            "cIcgpKvh-r4"
+        ],
+        "fantasy": [
+            "RB5UtRZBihc",
+            "uInJ7BjgVi4",
+            "cIcgpKvh-r4"
+        ]
+    },
+    "generic_pool": [
+        "RB5UtRZBihc",
+        "STNSkjaxqJM",
+        "UtBKz9FNycM",
+        "cIcgpKvh-r4"
+    ]
+}
